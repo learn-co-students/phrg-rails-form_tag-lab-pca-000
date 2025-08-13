@@ -1,34 +1,42 @@
 source 'https://rubygems.org'
+ruby '3.3.5'
 
+# Rails
+gem 'rails', '~> 6.1', '>= 6.1.7.10'
 
-# Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 4.2'
-# Use sqlite3 as the database for Active Record
-gem 'sqlite3', '~> 1.3.13'
-# Use SCSS for stylesheets
-gem 'sass-rails', '~> 5.0'
-# Use Uglifier as compressor for JavaScript assets
-gem 'uglifier', '>= 1.3.0'
-# Use CoffeeScript for .coffee assets and views
-gem 'coffee-rails', '~> 4.1.0'
-# See https://github.com/rails/execjs#readme for more supported runtimes
-# gem 'therubyracer', platforms: :ruby
+# DB
+gem 'sqlite3', '~> 1.4', '>= 1.4.2'
 
-# Use jquery as the JavaScript library
+# Assets / frontend (legacy-style to match your old stack)
+gem 'coffee-rails', '~> 5.0'         # only if you still use CoffeeScript
+gem 'jbuilder', '~> 2.11'
 gem 'jquery-rails'
-# Turbolinks makes following links in your web application faster. Read more: https://github.com/rails/turbolinks
-gem 'turbolinks'
-# Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
-gem 'jbuilder', '~> 2.0'
-# bundle exec rake doc:rails generates the API under doc/api.
-gem 'sdoc', '~> 0.4.0', group: :doc
+gem 'sass-rails', '~> 6.0'           # uses sassc under the hood
+gem 'turbolinks', '~> 5'
+gem 'uglifier', '~> 4.2'             # optional if you’re not compiling ES5
 
+gem 'bigdecimal'
+gem 'mutex_m'
+gem 'ostruct'
+
+# Server / perf
+gem 'puma', '~> 5.6' # stable on Rails 6.1
+
+# Rails 6 expects Logger to be present; Ruby 3.3 sometimes needs this explicitly
+gem 'logger', '~> 1.6'
 
 group :development, :test do
-  gem 'byebug'
+  # Debugger for Ruby 3.x (replaces byebug)
+  gem 'debug', '~> 1.9'
+
+  gem 'capybara', '~> 3.40'
+  gem 'database_cleaner-active_record', '~> 2.0'
+  gem 'factory_bot_rails', '~> 6.4'
+  gem 'rspec-rails', '~> 5.0'
   gem 'spring'
-  gem 'rspec-rails'
-  gem 'factory_bot_rails'
-  gem 'capybara'
-  gem 'database_cleaner'
+end
+
+group :production do
+  # (optional) bootsnap speeds up boot; safe in dev/test too if you want
+  # gem "bootsnap", ">= 1.16.0", require: false
 end
